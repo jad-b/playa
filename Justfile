@@ -5,8 +5,11 @@ list:
 build host:
   nix build $".#{{host}}.config.system.build.toplevel" --no-link --print-build-logs
 
+test host:
+  sudo nixos-rebuild test --flake $".#{{host}}" 
+
 # Rebuild and switch the active configuration
-rebuild host:
+switch host:
   sudo nixos-rebuild switch --flake $".#{{host}}"
 
 update:

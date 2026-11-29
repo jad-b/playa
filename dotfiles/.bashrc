@@ -10,13 +10,13 @@ set -P
 set -o pipefail
 
 # Auto-start tmux, if available
-#if command -v tmux>/dev/null; then  # If tmux exists
-#	if [[ ! $TERM =~ screen ]] && [ -z $TMUX ]; then
-#		echo "Launching TMUX session '$USER'"
-#		exec tmux
-#   else
-#		echo "TMUX session detected"
-#	fi
+#if command -v tmux >/dev/null; then # If tmux exists
+#  if [[ ! $TERM =~ screen ]] && [ -z $TMUX ]; then
+#    echo "Launching TMUX session '$USER'"
+#    exec tmux new -A -s jdb
+#  else
+#    echo "TMUX session detected"
+#  fi
 #fi
 
 # If not running interactively, don't do anything
@@ -52,7 +52,7 @@ shopt -s extglob
 
 # set variable identifying the chroot you work in (used in the prompt below)
 if [ -z "${debian_chroot:-}" ] && [ -r /etc/debian_chroot ]; then
-    debian_chroot=$(cat /etc/debian_chroot)
+  debian_chroot=$(cat /etc/debian_chroot)
 fi
 
 # Disable scroll lock
@@ -76,23 +76,23 @@ esac
 force_color_prompt=yes
 
 if [ -n "$force_color_prompt" ]; then
-    if [ -x /usr/bin/tput ] && tput setaf 1 >&/dev/null; then
-        # We have color support; assume it's compliant with Ecma-48
-        # (ISO/IEC-6429). (Lack of such support is extremely rare, and such
-        # a case would tend to support setf rather than setaf.)
-        color_prompt=yes
-    else
-        color_prompt=
-    fi
+  if [ -x /usr/bin/tput ] && tput setaf 1 >&/dev/null; then
+    # We have color support; assume it's compliant with Ecma-48
+    # (ISO/IEC-6429). (Lack of such support is extremely rare, and such
+    # a case would tend to support setf rather than setaf.)
+    color_prompt=yes
+  else
+    color_prompt=
+  fi
 fi
 
 if [ "$color_prompt" = yes ]; then
-    ## Full-color username@hostname:working dir$
-    # PS1='${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '
-    PS1='\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\W\[\033[00m\]\$ '
+  ## Full-color username@hostname:working dir$
+  # PS1='${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '
+  PS1='\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\W\[\033[00m\]\$ '
 else
-    # PS1='${debian_chroot:+($debian_chroot)}\u@\h:\w\$ '
-    PS1='\u@\h \$ '
+  # PS1='${debian_chroot:+($debian_chroot)}\u@\h:\w\$ '
+  PS1='\u@\h \$ '
 fi
 unset color_prompt force_color_prompt
 
@@ -126,20 +126,20 @@ unset color_prompt force_color_prompt
 
 # enable color support of ls and also add handy aliases
 if [ -x /usr/bin/dircolors ]; then
-    if [ -r ~/.dircolors ]; then
-        eval "$(dircolors -b ~/.dircolors)"
-    else
-        eval "$(dircolors -b)"
-    fi
-    # shellcheck disable=SC2139
-    alias ls="ls --color=auto --group-directories-first"
-    #alias dir='dir --color=auto'
-    #alias vdir='vdir --color=auto'
+  if [ -r ~/.dircolors ]; then
+    eval "$(dircolors -b ~/.dircolors)"
+  else
+    eval "$(dircolors -b)"
+  fi
+  # shellcheck disable=SC2139
+  alias ls="ls --color=auto --group-directories-first"
+  #alias dir='dir --color=auto'
+  #alias vdir='vdir --color=auto'
 
-    alias grep='grep --color=auto'
-    alias fgrep='fgrep --color=auto'
-    alias egrep='egrep --color=auto'
-    alias rgrep='rgrep --color=auto'
+  alias grep='grep --color=auto'
+  alias fgrep='fgrep --color=auto'
+  alias egrep='egrep --color=auto'
+  alias rgrep='rgrep --color=auto'
 fi
 ### End prompt coloring ###
 
@@ -148,36 +148,36 @@ set +u
 # this, if it's already enabled in /etc/bash.bashrc and /etc/profile
 # sources /etc/bash.bashrc).
 if ! shopt -oq posix; then
-    if [ -f /usr/share/bash-completion/bash_completion ]; then
-        . /usr/share/bash-completion/bash_completion
-    elif [ -f /etc/bash_completion ]; then
-        . /etc/bash_completion
-    fi
+  if [ -f /usr/share/bash-completion/bash_completion ]; then
+    . /usr/share/bash-completion/bash_completion
+  elif [ -f /etc/bash_completion ]; then
+    . /etc/bash_completion
+  fi
 fi
 
 # Set up fzf key bindings and fuzzy completion
 if hash fzf 2>/dev/null; then
-    echo "Setting up fzf"
-    eval "$(fzf --bash)"
-    # Old way: [ -f ~/.fzf.bash ] && source ~/.fzf.bash
-    export FZF_DEFAULT_OPTS="
+  echo "Setting up fzf"
+  eval "$(fzf --bash)"
+  # Old way: [ -f ~/.fzf.bash ] && source ~/.fzf.bash
+  export FZF_DEFAULT_OPTS="
     --inline-info
     --tmux 80%,50%
   "
-    [ -f ~/src/github/fzf-git.sh ] && source ~/src/github/fzf-git.sh
+  [ -f ~/src/github/fzf-git.sh ] && source ~/src/github/fzf-git.sh
 fi
 
 # SSH Agent
 SSH_AGENT_ENV="$XDG_RUNTIME_DIR/ssh-agent.env"
 
 if ! pgrep -u "$USER" ssh-agent >/dev/null; then
-    # echo "starting ssh agent"
-    ssh-agent >${SSH_AGENT_ENV}
-    source ${SSH_AGENT_ENV}
-    # Load SSH keys
-    for key in ~/.ssh/*ed25519; do
-        ssh-add -q ${key}
-    done
+  # echo "starting ssh agent"
+  ssh-agent >${SSH_AGENT_ENV}
+  source ${SSH_AGENT_ENV}
+  # Load SSH keys
+  for key in ~/.ssh/*ed25519; do
+    ssh-add -q ${key}
+  done
 fi
 [[ -f ${SSH_AGENT_ENV} ]] && source "$XDG_RUNTIME_DIR/ssh-agent.env"
 
@@ -190,30 +190,27 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion" # This loads nvm bash_completion
 
 if [[ $MVND_HOME ]]; then
-    source $MVND_HOME/bin/mvnd-bash-completion.bash
+  source $MVND_HOME/bin/mvnd-bash-completion.bash
 fi
 
 # Homebrew
 ########################################
 if [ -d /home/linuxbrew ]; then
-    # echo "Homebrew found"
-    eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+  # echo "Homebrew found"
+  eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 fi
 
 # Nix
-if [ -e '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh' ]; then
-    # echo "loading nix"
-    unset __ETC_PROFILE_NIX_SOURCED
-    . '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh'
-    # Home Manager
-    if [ -e "$HOME/.nix-profile/etc/profile.d/hm-session-vars.sh" ]; then
-        . "$HOME/.nix-profile/etc/profile.d/hm-session-vars.sh"
-    fi
+########################################
+# Home Manager
+HM_SESSIONS_VARS="/etc/profiles/per-user/${USER}/etc/profile.d/hm-session-vars.sh"
+if [ -e "${HM_SESSION_VARS}" ]; then
+  . "${HM_SESSION_VARS}"
 fi
+########################################
 # End Nix
 
 [ hash direnv ] 2>/dev/null && eval "$(direnv hook bash)"
-
 
 alias scm-ssh='/home/jedobbin/.ssh/scm-script.sh'
 scm-ssh start_agent
