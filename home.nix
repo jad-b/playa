@@ -22,10 +22,19 @@ in
       ".bash_aliases".source = ln "${cfgs}/.bash_aliases";
       ".bash_profile".source = ln "${cfgs}/.bash_profile";
       ".bashrc".source = ln "${cfgs}/.bashrc";
-      ".envrc".source = ln "${cfgs}/.envrc";
+      ".envrc".text = ''
+        use nix
+      '';
       ".gitconfig".source = ln "${cfgs}/.gitconfig";
       ".gitignore".source = ln "${cfgs}/.gitignore";
-      ".inputrc".source = ln "${cfgs}/.inputrc";
+      ".inputrc".text = ''
+        ## arrow up
+        # "\e[A":history-search-backward
+        "\C-p":history-search-backward
+        ## arrow down
+        # "\e[B":history-search-forward
+        "\C-n":history-search-forward
+      '';
       # ".tmux.conf".source = ln "${cfgs}/.tmux.conf";
     };
 

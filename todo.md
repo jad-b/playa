@@ -8,9 +8,9 @@
 - [x] Setup locke with custom hardware configuration - nothin' for LG Gram's
 - [x] Install dotfiles
 - [x] Justfile
-- [ ] Finish dev setup
+- [x] Finish dev setup
   - [x] Nerd fonts & get Neovim to use them
-  - [ ] Configure Bash to use tmux: `tmux new -A -s jdb`
+  - [x] Configure Bash to use tmux: `tmux new -A -s jdb`
 - [ ] Setup Resilio Sync
 - [ ] setup dev VM for phaedrus
 - [ ] home assistant?
