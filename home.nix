@@ -4,6 +4,9 @@ let
   ln = src: config.lib.file.mkOutOfStoreSymlink src;
 in
 {
+  imports = [
+    ./tmux.nix
+  ];
   home = {
     username = "jdb";
     homeDirectory = "/home/jdb";

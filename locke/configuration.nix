@@ -24,7 +24,6 @@ in
 {
   imports = [
     ./hardware-configuration.nix
-    ./tmux.nix
   ];
   boot = {
     loader.systemd-boot.enable = true;

@@ -1,4 +1,5 @@
 *.retry
 
+result
 result/
 *.qcow2

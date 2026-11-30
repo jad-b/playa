@@ -14,12 +14,9 @@
       tmuxPlugins.continuum
     ];
     extraConfig = ''
+      set -g default-command "${pkgs.bash}/bin/bash"
+
       bind r source-file ~/.tmux.conf \; display "Reloaded!"
-
-      set -ga terminal-overrides ",xterm-256color:Tc"
-
-      # if run as "tmux attach", create a session if one does not already exist
-      # new-session -n $HOST
 
       # Source tmuxline.vim's config snaphost
       # if-shell "test -f ~/.tmux/vim-statusline.conf" "source ~/.tmux/vim-statusline.conf"
