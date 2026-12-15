@@ -1,5 +1,5 @@
 {
-  description = "NixOS configurations for the jdb laptop lineage";
+  description = "NixOS and Home Manager configurations for the jdb laptop lineage";
 
   inputs = {
     nixpkgs.url = "github:NixOs/nixpkgs/nixos-26.05";
@@ -35,7 +35,12 @@
                 backupFileExtension = "bak";
                 useGlobalPkgs = true;
                 useUserPackages = true;
-                users.jdb = import ./home.nix;
+                extraSpecialArgs.dotfilesRoot = "/home/jdb/src/playa/dotfiles";
+                users.jdb = {
+                  imports = [ ./home.nix ];
+                  home.username = "jdb";
+                  home.homeDirectory = "/home/jdb";
+                };
               };
             }
           ]
@@ -44,6 +49,8 @@
     in
     {
       packages.x86_64-linux.wsl-nixos = self.nixosConfigurations.wsl-nixos.config.system.build.toplevel;
+
+      homeModules.default = ./home.nix;
 
       nixosConfigurations = {
         locke = mkHost [ ./locke/configuration.nix ];

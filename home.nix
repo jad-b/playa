@@ -1,6 +1,5 @@
-{ config, pkgs, ... }:
+{ config, pkgs, dotfilesRoot, ... }:
 let
-  cfgs = "${config.home.homeDirectory}/src/playa/dotfiles";
   ln = src: config.lib.file.mkOutOfStoreSymlink src;
 in
 {
@@ -8,8 +7,6 @@ in
     ./tmux.nix
   ];
   home = {
-    username = "jdb";
-    homeDirectory = "/home/jdb";
     # This value determines the Home Manager release that your configuration is
     # compatible with. This helps avoid breakage when a new Home Manager release
     # introduces backwards incompatible changes.
@@ -19,14 +16,14 @@ in
     # Manager release notes.
     stateVersion = "25.05"; # Please read the comment before changing.
     file = {
-      ".bash_aliases".source = ln "${cfgs}/.bash_aliases";
-      ".bash_profile".source = ln "${cfgs}/.bash_profile";
-      ".bashrc".source = ln "${cfgs}/.bashrc";
+      ".bash_aliases".source = ln "${dotfilesRoot}/.bash_aliases";
+      ".bash_profile".source = ln "${dotfilesRoot}/.bash_profile";
+      ".bashrc".source = ln "${dotfilesRoot}/.bashrc";
       ".envrc".text = ''
         use nix
       '';
-      ".gitconfig".source = ln "${cfgs}/.gitconfig";
-      ".gitignore".source = ln "${cfgs}/.gitignore";
+      ".gitconfig".source = ln "${dotfilesRoot}/.gitconfig";
+      ".gitignore".source = ln "${dotfilesRoot}/.gitignore";
       ".inputrc".text = ''
         ## arrow up
         # "\e[A":history-search-backward
@@ -96,7 +93,7 @@ in
 
   fonts.fontconfig.enable = true;
   xdg.enable = true;
-  xdg.configFile."nvim".source = ln "${cfgs}/nvim.lazy";
+  xdg.configFile."nvim".source = ln "${dotfilesRoot}/nvim.lazy";
 
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
