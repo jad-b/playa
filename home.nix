@@ -79,6 +79,7 @@ in
       nodejs
 
       # shell utilities
+      age
       fzf
       gnupg
       jq
