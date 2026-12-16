@@ -61,6 +61,7 @@ in
       spotify-player
       libreoffice-fresh
       obsidian
+      proton-pass
 
       # fonts
       nerd-fonts.hasklug
