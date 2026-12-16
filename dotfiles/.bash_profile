@@ -39,7 +39,7 @@ time_until() {
 BASEPATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin:/snap/bin"
 reset_path(){
     export PATH=${BASEPATH}
-}; reset_path
+};
 
 if [ -d ~/.local/bin ]; then
     export PATH="${HOME}/.local/bin:${PATH}"
