@@ -200,14 +200,24 @@ if [ -d /home/linuxbrew ]; then
   eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 fi
 
-# Nix
-########################################
-# Home Manager
-HM_SESSIONS_VARS="/etc/profiles/per-user/${USER}/etc/profile.d/hm-session-vars.sh"
-if [ -e "${HM_SESSION_VARS}" ]; then
-  . "${HM_SESSION_VARS}"
+# Nix — standalone installation
+if ! command -v nix >/dev/null 2>&1 && [[ -f /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh ]]; then
+  # An inherited guard can survive a PATH reset.
+  unset __ETC_PROFILE_NIX_SOURCED
+  source /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
 fi
-########################################
+
+# Home Manager — standalone or NixOS
+for hm_session_vars in \
+  "$HOME/.nix-profile/etc/profile.d/hm-session-vars.sh" \
+  "/etc/profiles/per-user/$USER/etc/profile.d/hm-session-vars.sh"
+do
+  if [[ -f "$hm_session_vars" ]]; then
+    source "$hm_session_vars"
+    break
+  fi
+done
+unset hm_session_vars
 # End Nix
 
 [ hash direnv ] 2>/dev/null && eval "$(direnv hook bash)"

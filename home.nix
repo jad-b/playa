@@ -1,4 +1,9 @@
-{ config, pkgs, dotfilesRoot, ... }:
+{
+  config,
+  pkgs,
+  dotfilesRoot,
+  ...
+}:
 let
   ln = src: config.lib.file.mkOutOfStoreSymlink src;
 in
@@ -69,6 +74,7 @@ in
       # programming
       cargo
       gcc
+      go
       just
       nodejs
 
